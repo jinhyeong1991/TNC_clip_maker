@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TNC 쇼츠 메이커</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <div>
+      <h1>TNC 쇼츠 메이커</h1>
+      <p id="server" class="muted">연결 확인 중...</p>
+    </div>
+  </header>
+
+  <section id="noServer" class="box warn hidden">
+    <b>PC 연결 프로그램이 꺼져 있어요.</b>
+    <p>TNC_clip_maker 폴더의 <code>서버실행.bat</code>을 더블클릭한 뒤 다시 눌러 주세요.</p>
+  </section>
+
+  <section id="notProduct" class="box hidden">
+    <b>티앤씨렌탈 상품 상세페이지에서 눌러 주세요.</b>
+    <p class="muted">예) all.tncrental.co.kr/shop/goods_view.php?goods=…</p>
+  </section>
+
+  <section id="maker" class="hidden">
+    <div class="product" id="product"></div>
+    <p class="label">만들 버전</p>
+    <div class="versions">
+      <label><input type="checkbox" value="공간" checked> <span>공간편</span><small>좁은 주방 → 가로 폭</small></label>
+      <label><input type="checkbox" value="하루" checked> <span>하루편</span><small>하루 얼마?</small></label>
+      <label><input type="checkbox" value="일시불"> <span>일시불편</span><small>일시불 vs 렌탈</small></label>
+      <label><input type="checkbox" value="기능"> <span>기능편</span><small>핵심 기능 3가지</small></label>
+    </div>
+    <p class="label">소리</p>
+    <div class="versions">
+      <label><input type="checkbox" id="optVoice" checked> <span>읽어주기</span><small>자막 나레이션</small></label>
+      <label><input type="checkbox" id="optBgm" checked> <span>배경음악</span><small>효과음 포함</small></label>
+    </div>
+    <button id="make" class="primary">쇼츠 만들기</button>
+    <p class="note">※ 렌탈료는 오늘 날짜 기준으로 들어가며, 매월 변경될 수 있다는 안내가 영상·설명문에 자동으로 표시됩니다.</p>
+  </section>
+
+  <section id="batch" class="hidden">
+    <div class="product" id="batchInfo">목록에서 상품을 찾는 중...</div>
+    <p class="label">버전</p>
+    <div class="versions" id="batchVersions">
+      <label><input type="checkbox" value="공간" checked> <span>공간편</span></label>
+      <label><input type="checkbox" value="하루" checked> <span>하루편</span></label>
+      <label><input type="checkbox" value="일시불" checked> <span>일시불편</span></label>
+      <label><input type="checkbox" value="기능" checked> <span>기능편</span></label>
+    </div>
+    <label class="mode"><input type="radio" name="mode" value="rotate" checked> 상품마다 버전을 돌아가며 <b>1개씩</b> (추천)</label>
+    <label class="mode"><input type="radio" name="mode" value="all"> 상품마다 체크한 버전 <b>모두</b></label>
+    <div class="versions" style="margin-top:8px">
+      <label><input type="checkbox" id="bVoice" checked> <span>읽어주기</span></label>
+      <label><input type="checkbox" id="bBgm" checked> <span>배경음악</span></label>
+    </div>
+    <p class="note" id="eta"></p>
+    <button id="batchMake" class="primary">일괄 만들기</button>
+    <p class="note">※ 이미 오늘 만든 상품·버전은 건너뜁니다. 중간에 멈춰도 다시 누르면 이어서 만들어요.<br>※ 올릴 때는 하루 1~3개씩 나눠서 올리세요.</p>
+  </section>
+
+  <section id="progress" class="hidden">
+    <div class="bar"><div id="barIn"></div></div>
+    <p id="msg" class="muted"></p>
+    <p class="note">창을 닫아도 계속 만들어집니다. 다시 열면 결과가 보여요.</p>
+    <button id="stop" class="ghost hidden">일괄 만들기 중지</button>
+  </section>
+
+  <section id="results" class="hidden"></section>
+
+  <footer>
+    <button id="check" class="ghost">렌탈료 변경 확인</button>
+    <button id="openRoot" class="ghost">결과 폴더</button>
+  </footer>
+  <pre id="checkOut" class="hidden"></pre>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "TNC 쇼츠 메이커",
+  "version": "1.0.0",
+  "description": "티앤씨렌탈 상품 상세페이지에서 버튼 하나로 네이버 클립·유튜브 쇼츠용 영상과 제목·설명문을 만듭니다.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "TNC 쇼츠 메이커",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://*.tncrental.co.kr/*",
+    "http://127.0.0.1:8765/*"
+  ]
+}
